@@ -16,6 +16,7 @@ import Emails from "./pages/Emails";
 import EmailDetail from "./pages/EmailDetail";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Topbar } from "@/components/Topbar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 
 const queryClient = new QueryClient();
 
@@ -24,29 +25,31 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <div className="min-h-screen flex w-full bg-muted">
-          <AppSidebar />
-          <div className="flex-1 flex flex-col w-full h-full">
-            <Topbar />
-            <main className="flex-1 w-full max-w-none py-8 px-10 bg-background">
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/reset" element={<ResetPassword />} />
-                <Route path="/billing" element={<Billing />} />
-                <Route path="/usage" element={<Usage />} />
-                <Route path="/rate-limit" element={<RateLimit />} />
-                <Route path="/emails" element={<Emails />} />
-                <Route path="/emails/:id" element={<EmailDetail />} />
-                {/* Catch-all */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </main>
+      <SidebarProvider>
+        <BrowserRouter>
+          <div className="min-h-screen flex w-full bg-muted">
+            <AppSidebar />
+            <div className="flex-1 flex flex-col w-full h-full">
+              <Topbar />
+              <main className="flex-1 w-full max-w-none py-8 px-10 bg-background">
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/register" element={<Register />} />
+                  <Route path="/reset" element={<ResetPassword />} />
+                  <Route path="/billing" element={<Billing />} />
+                  <Route path="/usage" element={<Usage />} />
+                  <Route path="/rate-limit" element={<RateLimit />} />
+                  <Route path="/emails" element={<Emails />} />
+                  <Route path="/emails/:id" element={<EmailDetail />} />
+                  {/* Catch-all */}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </main>
+            </div>
           </div>
-        </div>
-      </BrowserRouter>
+        </BrowserRouter>
+      </SidebarProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

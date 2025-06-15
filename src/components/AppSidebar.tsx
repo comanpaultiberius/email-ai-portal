@@ -9,7 +9,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { Mail, Settings, ChartBar, FileText, LogIn, Key } from "lucide-react";
+import { Mail, Settings, ChartBar, Key, LogIn } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import * as React from "react";
 
@@ -30,8 +30,11 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {nav.map(item => (
-                <SidebarMenuItem key={item.name} active={location.pathname.startsWith(item.url)}>
-                  <SidebarMenuButton asChild>
+                <SidebarMenuItem key={item.name}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={location.pathname.startsWith(item.url)}
+                  >
                     <Link to={item.url}>
                       <item.icon className="mr-2 h-5 w-5" />
                       <span>{item.name}</span>
